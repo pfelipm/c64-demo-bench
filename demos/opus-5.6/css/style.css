@@ -1,0 +1,6 @@
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body { display: grid; place-items: center; cursor: none; }
+body.mouse { cursor: default; }
+canvas { display: block; image-rendering: pixelated; }
+#hud { position: fixed; right: 3vw; top: 3vh; color: #75cec8; font: 700 16px/1 monospace; letter-spacing: .12em; background: #000c; padding: .5em .7em; opacity: 0; transition: opacity .3s; pointer-events: none; }
+#hud.on { opacity: 1; }

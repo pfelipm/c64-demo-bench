@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Genera index.html (español) y en/index.html (inglés).
+Los textos y las fichas de las demos están aquí: para añadir una demo, añade una ficha a DEMOS.
+Uso: python3 construir.py"""
+import pathlib
+from html import escape
+AQUI = pathlib.Path(__file__).parent
+WEB = 'https://pfelipm.github.io/c64-demo-bench/'
+REPO = 'https://github.com/pfelipm/c64-demo-bench'
+LISTA = 'https://www.youtube.com/playlist?list=PLGDpXmAx2iFg'
+
+DEMOS = [
+  dict(id='opus-5.5', basic='ELECTRIC SHEEP', bloques=390, titulo='Electric Sheep', modelo='Claude Opus 5.5', video='ZQ4pj_Nodhs',
+       jugar='https://pfelipm.github.io/electric-sheep/', codigo='https://github.com/pfelipm/electric-sheep',
+       es=dict(texto='La primera, y la más <em>oldschool</em>: barras raster, un scroller que ondula y una oveja 3D que echa chispas. Un test Voight-Kampff te mira a los ojos mientras el propio SID recita, en inglés, con la voz rasposa del viejo SAM.',
+               fotos=['La ciudad bajo la lluvia, con el rótulo Los Angeles, November 2019', 'El ojo del test Voight-Kampff', 'La oveja 3D sobre un suelo de damero', 'Ovejas saltando la valla de noche'],
+               datos=['3 oct 2026', '30 min', '4:04, con final en bucle', '2 chips, 6 voces', 'Inglés, estilo SAM', '1852 líneas de JS', 'Voz SAM y créditos']),
+       en=dict(texto='The first one, and the most <em>oldschool</em>: raster bars, a rippling scroller and a 3D sheep that throws sparks. A Voight-Kampff test stares you in the eye while the SID itself speaks, in the raspy voice of good old SAM.',
+               fotos=['The city in the rain, captioned Los Angeles, November 2019', 'The eye from the Voight-Kampff test', 'The 3D sheep on a checkerboard floor', 'Sheep jumping a fence at night'],
+               datos=['3 Oct 2026', '30 min', '4:04, with a looping finale', '2 chips, 6 voices', 'English, SAM style', '1852 lines of JS', 'SAM voice and credits'])),
+  dict(id='opus-5.6', basic='OVEJAS ELECTRICAS', bloques=413, titulo='Ovejas eléctricas', modelo='Claude Opus 5.6', video='tOT4y9gUYoA',
+       jugar='{r}demos/opus-5.6/', codigo=REPO + '/tree/main/demos/opus-5.6',
+       es=dict(texto='La más espectacular: un túnel, un unicornio de papel, twisters y bolas que forman figuras, dentro de un monitor de tubo simulado. En la azotea, bajo la lluvia, una voz sintética recita su monólogo en español junto a su oveja.',
+               fotos=['Un ojo en primer plano con llamas reflejadas en el iris', 'Un unicornio de papel ante un sol a rayas', 'Ovejas saltando la valla bajo una luna con cara', 'Un androide bajo la lluvia junto a su oveja eléctrica'],
+               datos=['24 dic 2026', '17 min', '5:07', '3 chips, 9 voces', 'Español, por formantes', '1160 líneas de JS', 'Voz más clara, textos completos y detalles gráficos']),
+       en=dict(texto='The most spectacular: a tunnel, a paper unicorn, twisters and balls that morph into shapes, all inside a simulated CRT monitor. On a rooftop, in the rain, a synthetic voice recites its monologue in Spanish next to its sheep.',
+               fotos=['A close-up of an eye with flames reflected in the iris', 'A paper unicorn in front of a striped sun', 'Sheep jumping a fence under a moon with a face', 'An android in the rain next to its electric sheep'],
+               datos=['24 Dec 2026', '17 min', '5:07', '3 chips, 9 voices', 'Spanish, formant synthesis', '1160 lines of JS', 'Clearer voice, full texts and graphic details'])),
+]
+
+T = dict(
+es=dict(titulo='C64-demo-bench · ¿Sueñan las máquinas con ovejas eléctricas?', desc='Demos homenaje al Commodore 64, a Blade Runner y a la música de Vangelis, creadas por distintos modelos de IA a partir de la misma idea.',
+  saltar='Saltar al contenido', nav=[('demos','Demos'),('encargo','El encargo'),('cifras','Cifras'),('autor','Autor')], otro='English', otro_l='en',
+  h1='¿Sueñan las máquinas con ovejas eléctricas?', lead='Una misma idea, propuesta a distintos modelos de IA: crear una demo homenaje al Commodore 64, a <cite>Blade Runner</cite> y a la música de Vangelis.',
+  cta='Ver las demos', term='Pantalla de Commodore 64. Escribe una orden y pulsa Intro.', orden='Orden', prueba='Prueba:', ayuda='Órdenes: LIST, LOAD"ELECTRIC", LOAD"OVEJAS", RUN, POKE 53280,n (borde), POKE 53281,n (fondo), 10 PRINT, SYS 64738',
+  prado='Ovejas saltando una valla de noche', cuenta='Ovejas', sig='Detener las ovejas', play='Soltar las ovejas',
+  demos_h='Las demos', demos_p='Se ejecutan en el navegador, a 50 fotogramas por segundo y con sonido. Si tu equipo no puede con ellas, tienes el vídeo, generado con el mismo código fotograma a fotograma. <strong>Contienen luces intermitentes.</strong>',
+  ver='Ver el vídeo de', run='Ejecutar', code='Código', privacidad='Los vídeos se cargan desde YouTube solo al pulsarlos.', lista='Lista en YouTube',
+  prox_h='?Device not present error', prox='El siguiente disco está por grabar. Otros modelos recibirán el mismo encargo, y su demo aparecerá aquí.',
+  hist_h='Por qué ovejas', hist=['El Commodore 64 salió en 1982 con un procesador de 1 MHz, 16 colores y el SID, un chip de tres voces que todavía hoy suena a otro planeta. Sobre el papel no podía hacer gran cosa. La demoscene se dedicó a demostrar lo contrario: barras de color fuera de la pantalla, scrollers imposibles, música épica en unos pocos kilobytes.',
+    'Esta colección junta ese mundo con una pregunta de Philip K. Dick, <cite>¿Sueñan los androides con ovejas eléctricas?</cite>, con la película que inspiró y con los sintetizadores de Vangelis. Que ahora la respondan máquinas tiene su gracia.',
+    'Se llama <em>bench</em>, pero no reparte notas. Aquí manda la nostalgia.'],
+  enc_h='El encargo', enc_p='El texto original, el mismo para todos. Solo se han corregido las erratas.',
+  enc=['¿Conoces el legendario Commodore 64? ¿Y la demoscene que ha tenido y aún tiene?',
+    'Me gustaría crear una demo multiparte homenaje a la escena del C64 que reprodujera el look & feel de las mejores demos del C64, con sus efectos visuales característicos, que eran increíbles para un ordenador con un 6502 y en ocasiones copiaban de modo muy efectivo lo que podías hacer con un Commodore Amiga. Especialmente, me gustaría que compusieras una banda sonora épica emulando el sonido del SID, que me parece un chip absolutamente increíble y del que he oído tunes que te vuelan la cabeza. La temática podría girar en torno a la pregunta «¿Sueñan los androides con ovejas eléctricas?», enlazando con la brutal novela de Philip K. Dick y mi película preferida, inspirada en ella, Blade Runner. ¿Serías capaz de emular el estilo y sonidos de la BSO de Vangelis usando algo que suene como el SID?',
+    'El código resultante debería ser HTML / JS / CSS, no sé si sería necesario incluir alguna biblioteca JS o mejor usar directamente los componentes HTML y las API del navegador (algún momento con voz sintetizada quedaría genial).',
+    'Esta es mi propuesta, pero escucho tus ideas.'],
+  reg_h='Las reglas', reg=['Cada modelo empieza de cero, en una carpeta vacía y sin ver las demos anteriores.','Cuenta el producto final. Se admiten unos pocos retoques, siempre pequeños, y se cuentan aquí.','Es una recreación: respeta los 16 colores y el alma, pero no es código para un C64 real.'],
+  cif_h='Las cifras', cif_p='Las dos con el mismo nivel de esfuerzo (medio). Son curiosidades, no un marcador.', cif=['Fecha','Primera versión','Duración','SID virtual','Voz','Código','Retoques'],
+  aut_h='Quién está detrás', aut=['<strong>Pablo Felip</strong>, aka NEXUS 10. Vivió la época dorada de los 8 bits, adora la demoscene y su película es <cite>Blade Runner</cite>. Suyas son la idea y la dirección.','Los programas, los gráficos y la música los han hecho los modelos de IA. Esta web, también: es obra de Claude Opus 5.6.'], alt='Retrato de Pablo Felip en pixel art, con gafas azules y una barra de vida de 95 sobre 100',
+  pie='Homenaje sin ánimo de lucro. Commodore 64, <cite>Blade Runner</cite> y <cite>¿Sueñan los androides con ovejas eléctricas?</cite> pertenecen a sus respectivos titulares. La música y los textos de las demos son originales.', fuente='Código de esta web'),
+en=dict(titulo='C64-demo-bench · Do machines dream of electric sheep?', desc='Tribute demos to the Commodore 64, Blade Runner and the music of Vangelis, made by different AI models from the same idea.',
+  saltar='Skip to content', nav=[('demos','Demos'),('encargo','The brief'),('cifras','Figures'),('autor','Author')], otro='Español', otro_l='es',
+  h1='Do machines dream of electric sheep?', lead='One idea, given to different AI models: make a tribute demo to the Commodore 64, <cite>Blade Runner</cite> and the music of Vangelis.',
+  cta='See the demos', term='Commodore 64 screen. Type a command and press Enter.', orden='Command', prueba='Try:', ayuda='Commands: LIST, LOAD"ELECTRIC", LOAD"OVEJAS", RUN, POKE 53280,n (border), POKE 53281,n (background), 10 PRINT, SYS 64738',
+  prado='Sheep jumping a fence at night', cuenta='Sheep', sig='Stop the sheep', play='Release the sheep',
+  demos_h='The demos', demos_p='They run in your browser, at 50 frames per second and with sound. If your computer cannot keep up, there is a video, rendered from the same code frame by frame. <strong>They contain flashing lights.</strong>',
+  ver='Watch the video of', run='Run', code='Code', privacidad='Videos are loaded from YouTube only when you press them.', lista='YouTube playlist',
+  prox_h='?Device not present error', prox='The next disk is still blank. Other models will get the same brief, and their demos will appear here.',
+  hist_h='Why sheep', hist=['The Commodore 64 came out in 1982 with a 1 MHz processor, 16 colours and the SID, a three-voice chip that still sounds like another planet. On paper it could not do much. The demoscene set out to prove otherwise: colour bars outside the screen, impossible scrollers, epic music in a few kilobytes.',
+    'This collection brings that world together with a question by Philip K. Dick, <cite>Do Androids Dream of Electric Sheep?</cite>, with the film it inspired and with the synthesisers of Vangelis. Having machines answer it now is rather fitting.',
+    'It is called a <em>bench</em>, but nobody gets a score. Nostalgia rules here.'],
+  enc_h='The brief', enc_p='A translation of the original text, which is in Spanish and the same for everyone.',
+  enc=['Do you know the legendary Commodore 64? And the demoscene it had, and still has?',
+    'I would like to create a multi-part demo, a tribute to the C64 scene, that reproduces the look & feel of the best C64 demos, with their characteristic visual effects, which were incredible for a computer with a 6502 and sometimes copied very effectively what you could do with a Commodore Amiga. Above all, I would like you to compose an epic soundtrack emulating the sound of the SID, which I find an absolutely incredible chip and on which I have heard mind-blowing tunes. The theme could revolve around the question “Do androids dream of electric sheep?”, linking to the brutal novel by Philip K. Dick and to my favourite film, inspired by it, Blade Runner. Could you emulate the style and sounds of the Vangelis soundtrack using something that sounds like the SID?',
+    'The resulting code should be HTML / JS / CSS. I don’t know whether a JS library would be needed or whether it is better to use HTML components and browser APIs directly (a moment with synthesised voice would be great).',
+    'This is my proposal, but I am listening to your ideas.'],
+  reg_h='The rules', reg=['Each model starts from scratch, in an empty folder and without seeing the earlier demos.','What counts is the finished product. A few small touch-ups are allowed, and they are listed here.','It is a recreation: it respects the 16 colours and the soul, but it is not code for a real C64.'],
+  cif_h='The figures', cif_p='Both at the same effort level (medium). These are curiosities, not a scoreboard.', cif=['Date','First version','Length','Virtual SID','Speech','Code','Touch-ups'],
+  aut_h='Who is behind this', aut=['<strong>Pablo Felip</strong>, aka NEXUS 10. Idea and direction. Lived through the golden age of 8 bits, still in love with the demoscene. Favourite film: <cite>Blade Runner</cite>.','The programs, graphics and music were made by the AI models. So was this website, by Claude Opus 5.6.'], alt='Pixel art portrait of Pablo Felip, with blue glasses and a health bar at 95 out of 100',
+  pie='A non-profit tribute. Commodore 64, <cite>Blade Runner</cite> and <cite>Do Androids Dream of Electric Sheep?</cite> belong to their respective owners. The music and texts in the demos are original.', fuente='Source of this website'),
+)
+
+def pagina(l):
+    t, r = T[l], '' if l == 'es' else '../'
+    otro = 'en/' if l == 'es' else '../'
+    fichas = ''
+    for d in DEMOS:
+        x = d[l]; j = d['jugar'].format(r=r)
+        fotos = ''.join(f'<li><img src="{r}img/{d["id"]}-{i}.webp" alt="{escape(a)}" width="640" height="480" loading="lazy"></li>' for i, a in enumerate(x['fotos'], 1))
+        fichas += f'''
+      <article class="demo" id="{d['id']}">
+        <div class="demo-texto">
+          <p class="modelo">{d['modelo']}</p>
+          <h3>{d['titulo']}</h3>
+          <p>{x['texto']}</p>
+          <p class="botones"><a class="boton" href="{j}">{t['run']}</a> <a href="{d['codigo']}">{t['code']}</a></p>
+        </div>
+        <div class="video"><a href="https://youtu.be/{d['video']}" data-video="{d['video']}" data-titulo="{d['titulo']}" aria-label="{t['ver']} {d['titulo']}"><img src="{r}img/{d['id']}.webp" alt="" width="1280" height="720"><span aria-hidden="true">▶</span></a></div>
+        <ul class="fotos">{fotos}</ul>
+      </article>'''
+    filas = ''.join(f'<tr><th scope="row">{c}</th>' + ''.join(f'<td data-de="{d["titulo"]}">{d[l]["datos"][i]}</td>' for d in DEMOS) + '</tr>' for i, c in enumerate(t['cif']))
+    disco = '\n'.join(f'<a href="#{d["id"]}">{d["bloques"]:<5}{chr(34) + d["basic"] + chr(34):<20}PRG</a>' for d in DEMOS)
+    nav = ''.join(f'<a href="#{i}">{n}</a>' for i, n in t['nav'])
+    return f'''<!DOCTYPE html>
+<!-- Generado por construir.py: edita ese archivo, no este -->
+<html lang="{l}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t['titulo']}</title>
+<meta name="description" content="{t['desc']}">
+<link rel="canonical" href="{WEB}{'' if l == 'es' else 'en/'}">
+<link rel="alternate" hreflang="es" href="{WEB}"><link rel="alternate" hreflang="en" href="{WEB}en/"><link rel="alternate" hreflang="x-default" href="{WEB}">
+<meta property="og:type" content="website"><meta property="og:title" content="{t['titulo']}"><meta property="og:description" content="{t['desc']}">
+<meta property="og:url" content="{WEB}{'' if l == 'es' else 'en/'}"><meta property="og:image" content="{WEB}img/compartir.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#706deb">
+<link rel="icon" href="{r}img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="{r}fuentes/c64-bench.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="{r}estilo.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">{t['saltar']}</a>
+<div class="pantalla">
+  <header class="barra"><a class="marca" href="#contenido">C64-demo-bench</a><nav>{nav}</nav><a class="idioma" href="{otro}" lang="{t['otro_l']}" hreflang="{t['otro_l']}">{t['otro']}</a></header>
+  <main id="contenido">
+    <section class="inicio" data-borde="14">
+      <div class="cabeza"><h1>{t['h1']}</h1>
+      <div class="entrada-texto"><p class="lead">{t['lead']}</p>
+      <p><a class="boton" href="#demos">{t['cta']}</a></p></div></div>
+      <div class="terminal" id="terminal" role="group" aria-label="{t['term']}" data-ayuda="{escape(t['ayuda'])}" data-r="{r}">
+        <p class="rom">**** C64-demo-bench V1 ****</p><p class="rom">64K RAM system 38911 BASIC bytes free</p>
+        <div id="salida" role="log">
+<p>ready.</p><p>load"$",8</p><p>&nbsp;</p><p>searching for $</p><p>loading</p><p>ready.</p><p>list</p><p>&nbsp;</p><pre><span class="inv">0 "C64-DEMO-BENCH  " NX 10</span>
+{disco}
+0 blocks free.</pre></div>
+        <p>ready.</p>
+        <form id="orden"><label class="oculto" for="entrada">{t['orden']}</label><input id="entrada" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="38" placeholder="█"></form>
+        <p class="pistas">{t['prueba']} <button type="button">POKE 53280,2</button> <button type="button">10 PRINT</button> <button type="button">HELP</button></p>
+      </div>
+    </section>
+    <figure class="prado" data-borde="6"><canvas id="prado" role="img" aria-label="{t['prado']}"></canvas><figcaption><span>{t['cuenta']}: <output id="cuenta">$0000</output></span><button type="button" id="parar" data-play="{t['play']}">{t['sig']}</button></figcaption></figure>
+    <section class="demos" id="demos" data-borde="4">
+      <h2>{t['demos_h']}</h2>
+      <p class="intro">{t['demos_p']}</p>{fichas}
+      <p class="nota">{t['privacidad']} <a href="{LISTA}">{t['lista']}</a></p>
+      <aside class="proximo"><h3>{t['prox_h']}</h3><p>{t['prox']}</p></aside>
+    </section>
+    <section class="historia" data-borde="14"><h2>{t['hist_h']}</h2><div class="columna">{''.join(f'<p>{p}</p>' for p in t['hist'])}</div></section>
+    <section class="encargo" id="encargo" data-borde="12">
+      <div class="aparte"><h2>{t['enc_h']}</h2><p>{t['enc_p']}</p>
+      <h3>{t['reg_h']}</h3><ul>{''.join(f'<li>{p}</li>' for p in t['reg'])}</ul></div>
+      <blockquote class="papel">{''.join(f'<p>{escape(p, False)}</p>' for p in t['enc'])}</blockquote>
+    </section>
+    <section class="cifras" id="cifras" data-borde="5"><h2>{t['cif_h']}</h2><p class="intro">{t['cif_p']}</p>
+      <table><thead><tr><td></td>{''.join(f'<th scope="col">{d["titulo"]}<small>{d["modelo"]}</small></th>' for d in DEMOS)}</tr></thead><tbody>{filas}</tbody></table></section>
+    <section class="autor" id="autor" data-borde="14">
+      <img src="{r}img/pablo-felip.webp" alt="{t['alt']}" width="640" height="593" loading="lazy">
+      <div><h2>{t['aut_h']}</h2>{''.join(f'<p>{p}</p>' for p in t['aut'])}
+      <ul class="redes"><li><a rel="me" href="https://x.com/pfelipm">X</a></li><li><a rel="me" href="https://www.linkedin.com/in/pfelipm/">LinkedIn</a></li><li><a rel="me" href="https://www.youtube.com/@pfelipm">YouTube</a></li><li><a rel="me" href="https://github.com/pfelipm">GitHub</a></li></ul></div>
+    </section>
+  </main>
+  <footer><p>{t['pie']}</p><p><a href="{REPO}">{t['fuente']}</a></p></footer>
+</div>
+<script src="{r}web.js"></script>
+</body>
+</html>
+'''
+(AQUI / 'en').mkdir(exist_ok=True)
+(AQUI / 'index.html').write_text(pagina('es')); (AQUI / 'en/index.html').write_text(pagina('en'))
+print('index.html y en/index.html generados')

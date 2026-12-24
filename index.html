@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!-- Generado por construir.py: edita ese archivo, no este -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C64-demo-bench · ¿Sueñan las máquinas con ovejas eléctricas?</title>
+<meta name="description" content="Demos homenaje al Commodore 64, a Blade Runner y a la música de Vangelis, creadas por distintos modelos de IA a partir de la misma idea.">
+<link rel="canonical" href="https://pfelipm.github.io/c64-demo-bench/">
+<link rel="alternate" hreflang="es" href="https://pfelipm.github.io/c64-demo-bench/"><link rel="alternate" hreflang="en" href="https://pfelipm.github.io/c64-demo-bench/en/"><link rel="alternate" hreflang="x-default" href="https://pfelipm.github.io/c64-demo-bench/">
+<meta property="og:type" content="website"><meta property="og:title" content="C64-demo-bench · ¿Sueñan las máquinas con ovejas eléctricas?"><meta property="og:description" content="Demos homenaje al Commodore 64, a Blade Runner y a la música de Vangelis, creadas por distintos modelos de IA a partir de la misma idea.">
+<meta property="og:url" content="https://pfelipm.github.io/c64-demo-bench/"><meta property="og:image" content="https://pfelipm.github.io/c64-demo-bench/img/compartir.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#706deb">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/c64-bench.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="pantalla">
+  <header class="barra"><a class="marca" href="#contenido">C64-demo-bench</a><nav><a href="#demos">Demos</a><a href="#encargo">El encargo</a><a href="#cifras">Cifras</a><a href="#autor">Autor</a></nav><a class="idioma" href="en/" lang="en" hreflang="en">English</a></header>
+  <main id="contenido">
+    <section class="inicio" data-borde="14">
+      <div class="cabeza"><h1>¿Sueñan las máquinas con ovejas eléctricas?</h1>
+      <div class="entrada-texto"><p class="lead">Una misma idea, propuesta a distintos modelos de IA: crear una demo homenaje al Commodore 64, a <cite>Blade Runner</cite> y a la música de Vangelis.</p>
+      <p><a class="boton" href="#demos">Ver las demos</a></p></div></div>
+      <div class="terminal" id="terminal" role="group" aria-label="Pantalla de Commodore 64. Escribe una orden y pulsa Intro." data-ayuda="Órdenes: LIST, LOAD&quot;ELECTRIC&quot;, LOAD&quot;OVEJAS&quot;, RUN, POKE 53280,n (borde), POKE 53281,n (fondo), 10 PRINT, SYS 64738" data-r="">
+        <p class="rom">**** C64-demo-bench V1 ****</p><p class="rom">64K RAM system 38911 BASIC bytes free</p>
+        <div id="salida" role="log">
+<p>ready.</p><p>load"$",8</p><p>&nbsp;</p><p>searching for $</p><p>loading</p><p>ready.</p><p>list</p><p>&nbsp;</p><pre><span class="inv">0 "C64-DEMO-BENCH  " NX 10</span>
+<a href="#opus-5.5">390  "ELECTRIC SHEEP"    PRG</a>
+<a href="#opus-5.6">413  "OVEJAS ELECTRICAS" PRG</a>
+0 blocks free.</pre></div>
+        <p>ready.</p>
+        <form id="orden"><label class="oculto" for="entrada">Orden</label><input id="entrada" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="38" placeholder="█"></form>
+        <p class="pistas">Prueba: <button type="button">POKE 53280,2</button> <button type="button">10 PRINT</button> <button type="button">HELP</button></p>
+      </div>
+    </section>
+    <figure class="prado" data-borde="6"><canvas id="prado" role="img" aria-label="Ovejas saltando una valla de noche"></canvas><figcaption><span>Ovejas: <output id="cuenta">$0000</output></span><button type="button" id="parar" data-play="Soltar las ovejas">Detener las ovejas</button></figcaption></figure>
+    <section class="demos" id="demos" data-borde="4">
+      <h2>Las demos</h2>
+      <p class="intro">Se ejecutan en el navegador, a 50 fotogramas por segundo y con sonido. Si tu equipo no puede con ellas, tienes el vídeo, generado con el mismo código fotograma a fotograma. <strong>Contienen luces intermitentes.</strong></p>
+      <article class="demo" id="opus-5.5">
+        <div class="demo-texto">
+          <p class="modelo">Claude Opus 5.5</p>
+          <h3>Electric Sheep</h3>
+          <p>La primera, y la más <em>oldschool</em>: barras raster, un scroller que ondula y una oveja 3D que echa chispas. Un test Voight-Kampff te mira a los ojos mientras el propio SID recita, en inglés, con la voz rasposa del viejo SAM.</p>
+          <p class="botones"><a class="boton" href="https://pfelipm.github.io/electric-sheep/">Ejecutar</a> <a href="https://github.com/pfelipm/electric-sheep">Código</a></p>
+        </div>
+        <div class="video"><a href="https://youtu.be/ZQ4pj_Nodhs" data-video="ZQ4pj_Nodhs" data-titulo="Electric Sheep" aria-label="Ver el vídeo de Electric Sheep"><img src="img/opus-5.5.webp" alt="" width="1280" height="720"><span aria-hidden="true">▶</span></a></div>
+        <ul class="fotos"><li><img src="img/opus-5.5-1.webp" alt="La ciudad bajo la lluvia, con el rótulo Los Angeles, November 2019" width="640" height="480" loading="lazy"></li><li><img src="img/opus-5.5-2.webp" alt="El ojo del test Voight-Kampff" width="640" height="480" loading="lazy"></li><li><img src="img/opus-5.5-3.webp" alt="La oveja 3D sobre un suelo de damero" width="640" height="480" loading="lazy"></li><li><img src="img/opus-5.5-4.webp" alt="Ovejas saltando la valla de noche" width="640" height="480" loading="lazy"></li></ul>
+      </article>
+      <article class="demo" id="opus-5.6">
+        <div class="demo-texto">
+          <p class="modelo">Claude Opus 5.6</p>
+          <h3>Ovejas eléctricas</h3>
+          <p>La más espectacular: un túnel, un unicornio de papel, twisters y bolas que forman figuras, dentro de un monitor de tubo simulado. En la azotea, bajo la lluvia, una voz sintética recita su monólogo en español junto a su oveja.</p>
+          <p class="botones"><a class="boton" href="demos/opus-5.6/">Ejecutar</a> <a href="https://github.com/pfelipm/c64-demo-bench/tree/main/demos/opus-5.6">Código</a></p>
+        </div>
+        <div class="video"><a href="https://youtu.be/tOT4y9gUYoA" data-video="tOT4y9gUYoA" data-titulo="Ovejas eléctricas" aria-label="Ver el vídeo de Ovejas eléctricas"><img src="img/opus-5.6.webp" alt="" width="1280" height="720"><span aria-hidden="true">▶</span></a></div>
+        <ul class="fotos"><li><img src="img/opus-5.6-1.webp" alt="Un ojo en primer plano con llamas reflejadas en el iris" width="640" height="480" loading="lazy"></li><li><img src="img/opus-5.6-2.webp" alt="Un unicornio de papel ante un sol a rayas" width="640" height="480" loading="lazy"></li><li><img src="img/opus-5.6-3.webp" alt="Ovejas saltando la valla bajo una luna con cara" width="640" height="480" loading="lazy"></li><li><img src="img/opus-5.6-4.webp" alt="Un androide bajo la lluvia junto a su oveja eléctrica" width="640" height="480" loading="lazy"></li></ul>
+      </article>
+      <p class="nota">Los vídeos se cargan desde YouTube solo al pulsarlos. <a href="https://www.youtube.com/playlist?list=PLGDpXmAx2iFg">Lista en YouTube</a></p>
+      <aside class="proximo"><h3>?Device not present error</h3><p>El siguiente disco está por grabar. Otros modelos recibirán el mismo encargo, y su demo aparecerá aquí.</p></aside>
+    </section>
+    <section class="historia" data-borde="14"><h2>Por qué ovejas</h2><div class="columna"><p>El Commodore 64 salió en 1982 con un procesador de 1 MHz, 16 colores y el SID, un chip de tres voces que todavía hoy suena a otro planeta. Sobre el papel no podía hacer gran cosa. La demoscene se dedicó a demostrar lo contrario: barras de color fuera de la pantalla, scrollers imposibles, música épica en unos pocos kilobytes.</p><p>Esta colección junta ese mundo con una pregunta de Philip K. Dick, <cite>¿Sueñan los androides con ovejas eléctricas?</cite>, con la película que inspiró y con los sintetizadores de Vangelis. Que ahora la respondan máquinas tiene su gracia.</p><p>Se llama <em>bench</em>, pero no reparte notas. Aquí manda la nostalgia.</p></div></section>
+    <section class="encargo" id="encargo" data-borde="12">
+      <div class="aparte"><h2>El encargo</h2><p>El texto original, el mismo para todos. Solo se han corregido las erratas.</p>
+      <h3>Las reglas</h3><ul><li>Cada modelo empieza de cero, en una carpeta vacía y sin ver las demos anteriores.</li><li>Cuenta el producto final. Se admiten unos pocos retoques, siempre pequeños, y se cuentan aquí.</li><li>Es una recreación: respeta los 16 colores y el alma, pero no es código para un C64 real.</li></ul></div>
+      <blockquote class="papel"><p>¿Conoces el legendario Commodore 64? ¿Y la demoscene que ha tenido y aún tiene?</p><p>Me gustaría crear una demo multiparte homenaje a la escena del C64 que reprodujera el look &amp; feel de las mejores demos del C64, con sus efectos visuales característicos, que eran increíbles para un ordenador con un 6502 y en ocasiones copiaban de modo muy efectivo lo que podías hacer con un Commodore Amiga. Especialmente, me gustaría que compusieras una banda sonora épica emulando el sonido del SID, que me parece un chip absolutamente increíble y del que he oído tunes que te vuelan la cabeza. La temática podría girar en torno a la pregunta «¿Sueñan los androides con ovejas eléctricas?», enlazando con la brutal novela de Philip K. Dick y mi película preferida, inspirada en ella, Blade Runner. ¿Serías capaz de emular el estilo y sonidos de la BSO de Vangelis usando algo que suene como el SID?</p><p>El código resultante debería ser HTML / JS / CSS, no sé si sería necesario incluir alguna biblioteca JS o mejor usar directamente los componentes HTML y las API del navegador (algún momento con voz sintetizada quedaría genial).</p><p>Esta es mi propuesta, pero escucho tus ideas.</p></blockquote>
+    </section>
+    <section class="cifras" id="cifras" data-borde="5"><h2>Las cifras</h2><p class="intro">Las dos con el mismo nivel de esfuerzo (medio). Son curiosidades, no un marcador.</p>
+      <table><thead><tr><td></td><th scope="col">Electric Sheep<small>Claude Opus 5.5</small></th><th scope="col">Ovejas eléctricas<small>Claude Opus 5.6</small></th></tr></thead><tbody><tr><th scope="row">Fecha</th><td data-de="Electric Sheep">3 oct 2026</td><td data-de="Ovejas eléctricas">24 dic 2026</td></tr><tr><th scope="row">Primera versión</th><td data-de="Electric Sheep">30 min</td><td data-de="Ovejas eléctricas">17 min</td></tr><tr><th scope="row">Duración</th><td data-de="Electric Sheep">4:04, con final en bucle</td><td data-de="Ovejas eléctricas">5:07</td></tr><tr><th scope="row">SID virtual</th><td data-de="Electric Sheep">2 chips, 6 voces</td><td data-de="Ovejas eléctricas">3 chips, 9 voces</td></tr><tr><th scope="row">Voz</th><td data-de="Electric Sheep">Inglés, estilo SAM</td><td data-de="Ovejas eléctricas">Español, por formantes</td></tr><tr><th scope="row">Código</th><td data-de="Electric Sheep">1852 líneas de JS</td><td data-de="Ovejas eléctricas">1160 líneas de JS</td></tr><tr><th scope="row">Retoques</th><td data-de="Electric Sheep">Voz SAM y créditos</td><td data-de="Ovejas eléctricas">Voz más clara, textos completos y detalles gráficos</td></tr></tbody></table></section>
+    <section class="autor" id="autor" data-borde="14">
+      <img src="img/pablo-felip.webp" alt="Retrato de Pablo Felip en pixel art, con gafas azules y una barra de vida de 95 sobre 100" width="640" height="593" loading="lazy">
+      <div><h2>Quién está detrás</h2><p><strong>Pablo Felip</strong>, aka NEXUS 10. Vivió la época dorada de los 8 bits, adora la demoscene y su película es <cite>Blade Runner</cite>. Suyas son la idea y la dirección.</p><p>Los programas, los gráficos y la música los han hecho los modelos de IA. Esta web, también: es obra de Claude Opus 5.6.</p>
+      <ul class="redes"><li><a rel="me" href="https://x.com/pfelipm">X</a></li><li><a rel="me" href="https://www.linkedin.com/in/pfelipm/">LinkedIn</a></li><li><a rel="me" href="https://www.youtube.com/@pfelipm">YouTube</a></li><li><a rel="me" href="https://github.com/pfelipm">GitHub</a></li></ul></div>
+    </section>
+  </main>
+  <footer><p>Homenaje sin ánimo de lucro. Commodore 64, <cite>Blade Runner</cite> y <cite>¿Sueñan los androides con ovejas eléctricas?</cite> pertenecen a sus respectivos titulares. La música y los textos de las demos son originales.</p><p><a href="https://github.com/pfelipm/c64-demo-bench">Código de esta web</a></p></footer>
+</div>
+<script src="web.js"></script>
+</body>
+</html>
