@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C64 Megademo: Do Androids Dream of Electric Sheep? (Dual SID Homage)</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>COMMODORE 64 // DUAL SID DEMO</h1>
+        <p class="subtitle">"DO ANDROIDS DREAM OF ELECTRIC SHEEP?" — TRIBUTE TO PHILIP K. DICK &amp; VANGELIS</p>
+    </header>
+
+    <!-- Retro Monitor Bezel -->
+    <main class="crt-monitor">
+        <div class="screen-container">
+            <canvas id="c64-canvas" width="384" height="272"></canvas>
+            <div id="crt-overlay" class="crt-overlay"></div>
+
+            <!-- Start / Audio Unlock Overlay -->
+            <div id="start-overlay" class="start-overlay">
+                <button id="btn-start" class="start-btn">LOAD "*",8,1 [SYS 2048]</button>
+                <p class="prompt-text">PRESS BUTTON TO INITIALIZE 2x MOS 8580 SID &amp; VIC-II</p>
+            </div>
+        </div>
+
+        <div class="monitor-badge">
+            <span>COMMODORE 1084S-D // VIC-II 6569 PAL</span>
+            <div class="power-led">
+                <span>POWER / TAPE</span>
+                <div id="led-indicator" class="led-light"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Democrew Control Deck -->
+    <footer class="controls-deck">
+        <!-- Scene Selection -->
+        <div class="deck-section">
+            <span class="section-label">DEMO PARTS:</span>
+            <button class="c64-btn active" data-part="0">0: BOOT &amp; LOAD</button>
+            <button class="c64-btn" data-part="1">1: NEOPOLIS 2019</button>
+            <button class="c64-btn" data-part="2">2: 3D SHEEP</button>
+            <button class="c64-btn" data-part="3">3: VOIGHT-KAMPFF</button>
+            <button class="c64-btn" data-part="4">4: TEARS IN RAIN</button>
+            
+            <button id="btn-auto" class="c64-btn active" title="Toggle Auto-Advancing Scenes">AUTO-ADVANCE: ON</button>
+        </div>
+
+        <!-- Dual SID 6-Channel Voice Mixer -->
+        <div class="deck-section">
+            <span class="section-label">2x SID MIXER:</span>
+            <button class="c64-btn voice-btn" data-voice="0" title="SID1 Voice 1: CS-80 Brass Lead (PWM+Filter)">SID1 V1: LEAD</button>
+            <button class="c64-btn voice-btn" data-voice="1" title="SID1 Voice 2: Triangle Sub-Bass">SID1 V2: BASS</button>
+            <button class="c64-btn voice-btn" data-voice="2" title="SID1 Voice 3: Filtered Rain Noise">SID1 V3: RAIN</button>
+            <button class="c64-btn voice-btn" data-voice="3" title="SID2 Voice 4: 16th Arpeggio">SID2 V4: ARP</button>
+            <button class="c64-btn voice-btn" data-voice="4" title="SID2 Voice 5: Pad Chords">SID2 V5: PAD</button>
+            <button class="c64-btn voice-btn" data-voice="5" title="SID2 Voice 6: Bells / SAM">SID2 V6: BELLS</button>
+
+            <div class="volume-control">
+                <span style="font-size:0.75rem; color:var(--c64-yellow);">VOL:</span>
+                <input type="range" id="vol-slider" min="0" max="1" step="0.05" value="0.85">
+            </div>
+        </div>
+
+        <!-- SAM Speech Trigger & Display Settings -->
+        <div class="deck-section">
+            <span class="section-label">SAM SPEECH:</span>
+            <button class="c64-btn sam-btn" data-sam="0">"DO ANDROIDS DREAM...?"</button>
+            <button class="c64-btn sam-btn" data-sam="1">"LOST IN TIME..."</button>
+            <button class="c64-btn sam-btn" data-sam="2">"TEARS IN RAIN."</button>
+
+            <div style="margin-left: auto; display:flex; gap:6px;">
+                <button id="btn-crt" class="c64-btn" title="Toggle CRT scanlines">CRT FX: ON</button>
+                <button id="btn-fullscreen" class="c64-btn" title="Toggle Fullscreen">FULLSCREEN</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts loaded in order -->
+    <script src="c64-palette.js"></script>
+    <script src="sid-engine.js"></script>
+    <script src="demo-engine.js"></script>
+
+    <!-- Main Controller Script -->
+    <script>
+        const canvas = document.getElementById('c64-canvas');
+        const overlay = document.getElementById('start-overlay');
+        const btnStart = document.getElementById('btn-start');
+        const ledIndicator = document.getElementById('led-indicator');
+        const crtOverlay = document.getElementById('crt-overlay');
+        const btnCrt = document.getElementById('btn-crt');
+        const btnAuto = document.getElementById('btn-auto');
+        const btnFullscreen = document.getElementById('btn-fullscreen');
+        const volSlider = document.getElementById('vol-slider');
+        const partButtons = document.querySelectorAll('[data-part]');
+        const voiceButtons = document.querySelectorAll('[data-voice]');
+        const samButtons = document.querySelectorAll('[data-sam]');
+
+        const sidEngine = new window.DualSidEngine();
+        const demoEngine = new window.C64DemoEngine(canvas, sidEngine);
+        window.sidEngine = sidEngine;
+        window.demoEngine = demoEngine;
+
+        let lastTime = 0;
+
+        function mainLoop(timestamp) {
+            if (!lastTime) lastTime = timestamp;
+            const deltaTime = (timestamp - lastTime) / 1000;
+            lastTime = timestamp;
+
+            demoEngine.update(Math.min(deltaTime, 0.1));
+            demoEngine.render();
+
+            partButtons.forEach(btn => {
+                const p = parseInt(btn.dataset.part, 10);
+                if (p === demoEngine.currentPart) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            requestAnimationFrame(mainLoop);
+        }
+
+        function bootDemo() {
+            overlay.style.display = 'none';
+            ledIndicator.classList.add('active');
+            
+            sidEngine.start();
+            demoEngine.setPart(0);
+
+            requestAnimationFrame(mainLoop);
+        }
+
+        btnStart.addEventListener('click', bootDemo);
+        overlay.addEventListener('click', bootDemo);
+
+        partButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const partIdx = parseInt(btn.dataset.part, 10);
+                demoEngine.setPart(partIdx);
+            });
+        });
+
+        btnAuto.addEventListener('click', () => {
+            demoEngine.autoAdvance = !demoEngine.autoAdvance;
+            btnAuto.textContent = `AUTO-ADVANCE: ${demoEngine.autoAdvance ? 'ON' : 'OFF'}`;
+            btnAuto.classList.toggle('active', demoEngine.autoAdvance);
+        });
+
+        voiceButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const v = parseInt(btn.dataset.voice, 10);
+                const isMuted = sidEngine.toggleMuteVoice(v);
+                btn.classList.toggle('muted', isMuted);
+            });
+        });
+
+        samButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const samIdx = parseInt(btn.dataset.sam, 10);
+                const texts = [
+                    "DO ANDROIDS DREAM OF ELECTRIC SHEEP?",
+                    "ALL THOSE MOMENTS WILL BE LOST IN TIME...",
+                    "LIKE TEARS IN RAIN."
+                ];
+                demoEngine.triggerSpeech(samIdx, texts[samIdx]);
+            });
+        });
+
+        volSlider.addEventListener('input', (e) => {
+            sidEngine.setMasterVolume(parseFloat(e.target.value));
+        });
+
+        let crtEnabled = true;
+        btnCrt.addEventListener('click', () => {
+            crtEnabled = !crtEnabled;
+            crtOverlay.classList.toggle('disabled', !crtEnabled);
+            btnCrt.textContent = `CRT FX: ${crtEnabled ? 'ON' : 'OFF'}`;
+            btnCrt.classList.toggle('active', crtEnabled);
+        });
+
+        btnFullscreen.addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                document.querySelector('.crt-monitor').requestFullscreen().catch(err => {
+                    alert(`Error trying to enable fullscreen: ${err.message}`);
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        });
+
+        requestAnimationFrame(mainLoop);
+    </script>
+</body>
+</html>

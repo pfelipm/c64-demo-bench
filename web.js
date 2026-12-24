@@ -20,7 +20,7 @@ document.querySelectorAll('[data-video]').forEach(a => a.addEventListener('click
 
 /* Un BASIC de mentira */
 const term = $('#terminal'), salida = $('#salida'), entrada = $('#entrada'), inicial = salida.innerHTML;
-const PROGRAMAS = [[/^(ELE|1$|OPUS ?5\.5)/, 'opus-5.5'], [/^(OVE|2$|OPUS ?5\.6)/, 'opus-5.6'], [/^(SHE|3$|GEM)/, 'gemini-carbon']];
+const PROGRAMAS = [[/^(ELE|1$|OPUS ?5\.5)/, 'opus-5.5'], [/^(OVE|2$|OPUS ?5\.6)/, 'opus-5.6'], [/^(SHE|3$|GEM)/, 'gemini-carbon'], [/^(FLA|DO |B$)/, 'gemini-3.8-flash']];
 let cargado = null;
 const di = (...ls) => { for (const l of ls) { const p = document.createElement('p'); p.textContent = l || '\u00a0'; salida.append(p); } while (salida.children.length > 26) salida.firstChild.remove(); };
 function ejecuta(txt) {

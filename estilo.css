@@ -68,6 +68,11 @@ figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; ali
 .nota { font-size: 15px; color: var(--c15); }
 .opinion { margin-top: 72px; } .opinion h3 { color: var(--c7); } .opinion blockquote { margin: 20px 0 0; font-size: 22px; line-height: 36px; max-width: 58ch; }
 .opinion .firma { margin-top: 20px; color: var(--c3); } .opinion .nota { margin-top: 12px; max-width: 66ch; }
+.cara-b { margin-top: 88px; padding: 32px; background: var(--c11); display: grid; grid-template-columns: 8fr 5fr; gap: 24px 48px; scroll-margin-top: 16px; }
+.cara-b > h3, .cara-b .fotos { grid-column: 1/-1; } .cara-b > h3 { color: var(--c7); margin: 0; }
+.cara-b h4 { font: 20px/30px var(--px); margin-bottom: 16px; } .cara-b-texto p + p { margin-top: 1em; } .cara-b .botones { margin-top: 28px !important; }
+.cara-b dl div { padding: 8px 0; border-bottom: 2px solid var(--c12); } .cara-b dt { font: 16px/24px var(--px); color: var(--c3); } .cara-b dd { margin: 0; }
+.cara-b .fotos { grid-template-columns: repeat(3, 1fr); margin-top: 8px; } .cara-b .fotos img { width: 100%; image-rendering: pixelated; } .cara-b .fotos p { font-size: 15px; line-height: 1.5; margin-top: 8px; }
 .proximo { margin-top: 56px; padding: 32px; border: 4px dashed var(--c12); } .proximo h3 { color: var(--c10); } .proximo p { max-width: 60ch; }
 
 .columna { max-width: 66ch; } .columna p + p { margin-top: 1.2em; }
@@ -97,9 +102,10 @@ footer { background: #000; padding: 32px var(--hueco); font-size: 15px; color: v
   .barra nav { order: 3; width: 100%; margin: 0; gap: 4px 24px; flex-wrap: wrap; } .barra .idioma { margin-left: auto; }
 }
 @media (max-width: 860px) {
-  .demo, .encargo, .autor { grid-template-columns: minmax(0, 1fr); } .fotos { grid-template-columns: 1fr 1fr; } .autor img { max-width: 360px; }
+  .demo, .encargo, .autor, .cara-b { grid-template-columns: minmax(0, 1fr); } .fotos { grid-template-columns: 1fr 1fr; } .autor img { max-width: 360px; }
 }
 @media (max-width: 560px) {
+  .cara-b { padding: 24px 16px; } .cara-b .fotos { grid-template-columns: 1fr; }
   body { font-size: 16px; } h1 { font-size: 24px; line-height: 34px; } h2 { font-size: 24px; line-height: 34px; } h3, .demo h3 { font-size: 20px; line-height: 30px; } h1 { --l: 34px !important; }
   .lead { font-size: 18px; } .terminal { font-size: min(16px, 2.55vw); line-height: 1.6; } .terminal #orden, .terminal .pistas { font-size: 16px; }
   .barra { font-size: 12px; line-height: 32px; column-gap: 12px; } .barra nav { gap: 0 16px; } figcaption { font-size: 12px; } .papel { padding-inline: 40px; font-size: 14px; }

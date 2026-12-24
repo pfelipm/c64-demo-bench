@@ -1,0 +1,307 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+:root {
+    --c64-black: #000000;
+    --c64-white: #ffffff;
+    --c64-red: #880000;
+    --c64-cyan: #aaffee;
+    --c64-purple: #cc44cc;
+    --c64-green: #00cc55;
+    --c64-blue: #0000aa;
+    --c64-yellow: #eeee77;
+    --c64-orange: #dd8855;
+    --c64-brown: #664400;
+    --c64-light-red: #ff7777;
+    --c64-dark-grey: #333333;
+    --c64-grey: #777777;
+    --c64-light-green: #aaff66;
+    --c64-light-blue: #0088ff;
+    --c64-light-grey: #bbbbbb;
+
+    --bezel-color: #2b2b28;
+    --case-color: #c8b99c; /* C64 "breadbin" beige */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #121214;
+    color: var(--c64-light-grey);
+    font-family: 'Share Tech Mono', 'Courier New', monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    user-select: none;
+    overflow-x: hidden;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+h1 {
+    color: var(--c64-yellow);
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 0 var(--c64-red);
+    margin-bottom: 4px;
+}
+
+.subtitle {
+    color: var(--c64-cyan);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+/* Retro CRT Monitor Bezel */
+.crt-monitor {
+    position: relative;
+    background: radial-gradient(circle at 50% 40%, #3a3a36 0%, #1e1e1c 100%);
+    border: 14px solid var(--case-color);
+    border-radius: 28px;
+    box-shadow: 
+        0 12px 30px rgba(0, 0, 0, 0.9),
+        inset 0 0 20px rgba(0, 0, 0, 0.8),
+        0 0 0 2px #443c2c;
+    padding: 12px;
+    display: inline-block;
+    max-width: 100%;
+}
+
+.screen-container {
+    position: relative;
+    background-color: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* CRT Screen Canvas */
+canvas#c64-canvas {
+    display: block;
+    width: 768px;
+    height: 544px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 384 / 272;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: -webkit-crisp-edges;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* Optional CRT Scanlines & Glass curvature */
+.crt-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.35) 50%
+    );
+    background-size: 100% 4px;
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.7);
+    transition: opacity 0.3s;
+}
+
+.crt-overlay.disabled {
+    opacity: 0;
+}
+
+/* Power badge & LED */
+.monitor-badge {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    padding: 0 10px;
+    font-size: 0.75rem;
+    color: #8c7b64;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.power-led {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #a0907a;
+}
+
+.led-light {
+    width: 8px;
+    height: 8px;
+    background-color: #ff3333;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #ff3333;
+    transition: all 0.3s;
+}
+
+.led-light.active {
+    background-color: #33ff55;
+    box-shadow: 0 0 10px #33ff55;
+}
+
+/* Start Overlay (Click to Boot) */
+.start-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.88);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    cursor: pointer;
+    text-align: center;
+    padding: 20px;
+}
+
+.start-btn {
+    background-color: var(--c64-blue);
+    color: var(--c64-yellow);
+    border: 3px solid var(--c64-light-blue);
+    padding: 12px 24px;
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 #000;
+    margin-bottom: 12px;
+    transition: transform 0.1s, background-color 0.2s;
+}
+
+.start-btn:hover {
+    background-color: var(--c64-light-blue);
+    color: var(--c64-white);
+    transform: scale(1.04);
+}
+
+.prompt-text {
+    color: var(--c64-cyan);
+    font-size: 0.9rem;
+    animation: blink 1s infinite alternate;
+}
+
+@keyframes blink {
+    0% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+/* Retro Control Panel */
+.controls-deck {
+    margin-top: 14px;
+    width: 100%;
+    max-width: 792px;
+    background-color: #1a1a1c;
+    border: 2px solid #333;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.deck-section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-label {
+    font-size: 0.75rem;
+    color: var(--c64-yellow);
+    min-width: 90px;
+    font-weight: bold;
+}
+
+/* Buttons */
+.c64-btn {
+    background: #2a2a2e;
+    color: var(--c64-light-grey);
+    border: 1px solid #444;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.15s;
+}
+
+.c64-btn:hover {
+    background: #3c3c44;
+    color: #fff;
+    border-color: var(--c64-cyan);
+}
+
+.c64-btn.active {
+    background: var(--c64-blue);
+    color: var(--c64-yellow);
+    border-color: var(--c64-light-blue);
+    box-shadow: 0 0 6px rgba(0, 136, 255, 0.5);
+}
+
+.voice-btn {
+    font-size: 0.72rem;
+    padding: 4px 8px;
+}
+
+.voice-btn.muted {
+    color: #666;
+    background: #191919;
+    border-color: #333;
+    text-decoration: line-through;
+}
+
+.sam-btn {
+    border-color: var(--c64-light-red);
+    color: var(--c64-light-red);
+}
+
+.sam-btn:hover {
+    background: var(--c64-red);
+    color: #fff;
+}
+
+/* Volume Slider */
+.volume-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.volume-control input[type="range"] {
+    accent-color: var(--c64-cyan);
+    cursor: pointer;
+    width: 80px;
+}
+
+@media (max-width: 600px) {
+    .controls-deck {
+        font-size: 0.75rem;
+    }
+    .volume-control {
+        margin-left: 0;
+        width: 100%;
+    }
+}

@@ -16,6 +16,8 @@ One idea, given to different AI models: make a tribute demo to the Commodore 64,
 | Ovejas eléctricas | Claude Opus 5.6 | [Demo](https://pfelipm.github.io/c64-demo-bench/demos/opus-5.6/) · [code](demos/opus-5.6) | [YouTube](https://youtu.be/tOT4y9gUYoA) |
 | Electric Sheep // 6510 | Gemini Carbon | [Demo](https://pfelipm.github.io/c64-demo-bench/demos/gemini-carbon/) · [code](demos/gemini-carbon) | [YouTube](https://youtu.be/kTFwXCp_BHU) |
 
+**Side B:** *Do Androids Dream of Electric Sheep?*, by Gemini 3.8 Flash, written in 3 minutes before this collection existed. [Demo](https://pfelipm.github.io/c64-demo-bench/demos/gemini-3.8-flash/) · [code](demos/gemini-3.8-flash)
+
 It is called a *bench*, but nobody gets a score: nostalgia rules here. The original brief, the rules and the figures are on the website.
 
 ## Credits

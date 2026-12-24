@@ -39,15 +39,28 @@ DEMOS = [
                datos=['24 Dec 2026', '18 min', '2:58', '1 chip, 3 voices', 'English, SAM style', '3999 lines of JS', 'Melody, voice, full texts, sheep, unicorn, original ending and credits'])),
 ]
 
+# Cara B: demos fuera de la selección principal, sin vídeo ni columna en las cifras. Tres capturas de 768x544.
+CARA_B = dict(id='gemini-3.8-flash', titulo='Do Androids Dream of Electric Sheep?', modelo='Gemini 3.8 Flash',
+  jugar='{r}demos/gemini-3.8-flash/', codigo=REPO + '/tree/main/demos/gemini-3.8-flash',
+  es=dict(texto=['Antes de que existiera esta colección, Gemini 3.8 Flash ya había recibido el mismo encargo. La demo apareció después en una carpeta de pruebas, y aquí está, sin arreglar nada.',
+      'Escribió la primera versión en 3 minutos; las otras necesitaron entre 17 y 30. Se le nota la prisa: la oveja es más bien una caja con patas, y la pirámide de Tyrell está dibujada, pero detrás de unos edificios que la tapan entera. También tiene su encanto: lluvia, neones, un test Voight-Kampff y un mismo tema de principio a fin, aunque la voz lo interrumpa sin miramientos.'],
+    fotos=['La ciudad bajo la lluvia. La pirámide está ahí, detrás de los edificios', 'La oveja 3D, o eso dice ella', 'El ojo del test Voight-Kampff, entre dos twisters'],
+    datos=[('Fecha','4 oct 2026'),('Primera versión','3 min'),('Duración','1:52, en bucle'),('SID virtual','2 chips, 6 voces'),('Voz','Inglés, con ayuda de la voz del navegador'),('Código','1401 líneas de JS'),('Retoques','Un repaso en el navegador y una voz que se oyera')]),
+  en=dict(texto=['Before this collection existed, Gemini 3.8 Flash had already been given the same brief. The demo turned up later in a test folder, and here it is, with nothing fixed.',
+      'It wrote the first version in 3 minutes; the others took between 17 and 30. The rush shows: the sheep is more of a box with legs, and the Tyrell pyramid is there, but behind buildings that hide it completely. It has its charm too: rain, neon, a Voight-Kampff test and a single theme from start to finish, even if the voice barges in on it.'],
+    fotos=['The city in the rain. The pyramid is there, behind the buildings', 'The 3D sheep, or so it claims', 'The eye from the Voight-Kampff test, between two twisters'],
+    datos=[('Date','4 Oct 2026'),('First version','3 min'),('Length','1:52, looping'),('Virtual SID','2 chips, 6 voices'),('Speech','English, helped by the browser’s own voice'),('Code','1401 lines of JS'),('Touch-ups','A check in the browser and a voice you could hear')]))
+
 T = dict(
 es=dict(titulo='C64-demo-bench · ¿Sueñan las máquinas con ovejas eléctricas?', desc='Demos homenaje al Commodore 64, a Blade Runner y a la música de Vangelis, creadas por distintos modelos de IA a partir de la misma idea.',
   saltar='Saltar al contenido', nav=[('demos','Demos'),('encargo','El encargo'),('cifras','Cifras'),('autor','Autor')], otro='English', otro_l='en',
   h1='¿Sueñan las máquinas con ovejas eléctricas?', lead='Una misma idea, propuesta a distintos modelos de IA: crear una demo homenaje al Commodore 64, a <cite>Blade Runner</cite> y a la música de Vangelis.',
-  cta='Ver las demos', term='Pantalla de Commodore 64. Escribe una orden y pulsa Intro.', orden='Orden', prueba='Prueba:', ayuda='Órdenes: LIST, LOAD"ELECTRIC", LOAD"OVEJAS", LOAD"SHEEP", RUN, POKE 53280,n (borde), POKE 53281,n (fondo), 10 PRINT, SYS 64738',
+  cta='Ver las demos', term='Pantalla de Commodore 64. Escribe una orden y pulsa Intro.', orden='Orden', prueba='Prueba:', ayuda='Órdenes: LIST, LOAD"ELECTRIC", LOAD"OVEJAS", LOAD"SHEEP", LOAD"FLASH", RUN, POKE 53280,n (borde), POKE 53281,n (fondo), 10 PRINT, SYS 64738',
   prado='Ovejas saltando una valla de noche', cuenta='Ovejas', sig='Detener las ovejas', play='Soltar las ovejas',
   demos_h='Las demos', demos_p='Se ejecutan en el navegador, a 50 fotogramas por segundo y con sonido. Si tu equipo no puede con ellas, tienes el vídeo, generado con el mismo código fotograma a fotograma. <strong>Contienen luces intermitentes.</strong>',
   ver='Ver el vídeo de', run='Ejecutar', code='Código', privacidad='Los vídeos se cargan desde YouTube solo al pulsarlos.', lista='Lista en YouTube',
-  op_h='La opinión de NEXUS 10', op='El encargo pedía una banda sonora épica, el espíritu de Vangelis y el alma de <cite>Blade Runner</cite>. Las dos demos de Claude lo han captado con un gusto exquisito: son épicas y emocionan. La de Gemini Carbon está bien hecha, pero no emociona: ni sus textos, ni lo que dice su replicante, ni una música que cambia de golpe entre escenas.', op_n='Es una opinión, no una nota. Y esta web la ha hecho Claude Opus 5.6, así que no te fíes: ejecuta las tres y decide.',
+  op_h='La opinión de NEXUS 10', op='El encargo pedía una banda sonora épica, el espíritu de Vangelis y el alma de <cite>Blade Runner</cite>. Las dos demos de Claude lo han captado con un gusto exquisito: son épicas y emocionan. La de Gemini Carbon está bien hecha, pero no emociona: ni sus textos, ni lo que dice su replicante, ni una música que cambia de golpe entre escenas.', op_n='Es una opinión, no una nota. Y esta web la ha hecho Claude Opus 5.6, así que no te fíes: ejecútalas y decide.',
+  carab_h='Cara B', carab_luz='Contiene luces intermitentes.',
   prox_h='?Device not present error', prox='El siguiente disco está por grabar. Otros modelos recibirán el mismo encargo, y su demo aparecerá aquí.',
   hist_h='Por qué ovejas', hist=['El Commodore 64 salió en 1982 con un procesador de 1 MHz, 16 colores y el SID, un chip de tres voces que todavía hoy suena a otro planeta. Sobre el papel no podía hacer gran cosa. La demoscene se dedicó a demostrar lo contrario: barras de color fuera de la pantalla, scrollers imposibles, música épica en unos pocos kilobytes.',
     'Esta colección junta ese mundo con una pregunta de Philip K. Dick, <cite>¿Sueñan los androides con ovejas eléctricas?</cite>, con la película que inspiró y con los sintetizadores de Vangelis. Que ahora la respondan máquinas tiene su gracia.',
@@ -60,15 +73,16 @@ es=dict(titulo='C64-demo-bench · ¿Sueñan las máquinas con ovejas eléctricas
   reg_h='Las reglas', reg=['Cada modelo empieza de cero, en una carpeta vacía y sin ver las demos anteriores.','Cuenta el producto final. Se admiten unos pocos retoques, siempre pequeños, y se cuentan aquí.','Es una recreación: respeta los 16 colores y el alma, pero no es código para un C64 real.'],
   cif_h='Las cifras', cif_p='Las tres con el mismo nivel de esfuerzo (medio). Son curiosidades, no un marcador.', cif=['Fecha','Primera versión','Duración','SID virtual','Voz','Código','Retoques'],
   aut_h='Quién está detrás', aut=['<strong>Pablo Felip</strong>, aka NEXUS 10. Vivió la época dorada de los 8 bits, adora la demoscene y su película es <cite>Blade Runner</cite>. Suyas son la idea y la dirección.','Los programas, los gráficos y la música los han hecho los modelos de IA. Esta web, también: es obra de Claude Opus 5.6.'], alt='Retrato de Pablo Felip en pixel art, con gafas azules y una barra de vida de 95 sobre 100',
-  pie='Homenaje sin ánimo de lucro. Commodore 64, <cite>Blade Runner</cite>, <cite>¿Sueñan los androides con ovejas eléctricas?</cite>, Claude y Gemini pertenecen a sus respectivos titulares. La música y los textos de las demos son originales.', fuente='Código de esta web'),
+  pie='Homenaje sin ánimo de lucro. Commodore 64, <cite>Blade Runner</cite>, <cite>¿Sueñan los androides con ovejas eléctricas?</cite>, Claude y Gemini pertenecen a sus respectivos titulares. La música y los textos de las demos son originales, salvo un par de frases de la película que cita la cara B.', fuente='Código de esta web'),
 en=dict(titulo='C64-demo-bench · Do machines dream of electric sheep?', desc='Tribute demos to the Commodore 64, Blade Runner and the music of Vangelis, made by different AI models from the same idea.',
   saltar='Skip to content', nav=[('demos','Demos'),('encargo','The brief'),('cifras','Figures'),('autor','Author')], otro='Español', otro_l='es',
   h1='Do machines dream of electric sheep?', lead='One idea, given to different AI models: make a tribute demo to the Commodore 64, <cite>Blade Runner</cite> and the music of Vangelis.',
-  cta='See the demos', term='Commodore 64 screen. Type a command and press Enter.', orden='Command', prueba='Try:', ayuda='Commands: LIST, LOAD"ELECTRIC", LOAD"OVEJAS", LOAD"SHEEP", RUN, POKE 53280,n (border), POKE 53281,n (background), 10 PRINT, SYS 64738',
+  cta='See the demos', term='Commodore 64 screen. Type a command and press Enter.', orden='Command', prueba='Try:', ayuda='Commands: LIST, LOAD"ELECTRIC", LOAD"OVEJAS", LOAD"SHEEP", LOAD"FLASH", RUN, POKE 53280,n (border), POKE 53281,n (background), 10 PRINT, SYS 64738',
   prado='Sheep jumping a fence at night', cuenta='Sheep', sig='Stop the sheep', play='Release the sheep',
   demos_h='The demos', demos_p='They run in your browser, at 50 frames per second and with sound. If your computer cannot keep up, there is a video, rendered from the same code frame by frame. <strong>They contain flashing lights.</strong>',
   ver='Watch the video of', run='Run', code='Code', privacidad='Videos are loaded from YouTube only when you press them.', lista='YouTube playlist',
-  op_h='NEXUS 10’s opinion', op='The brief asked for an epic soundtrack, the spirit of Vangelis and the soul of <cite>Blade Runner</cite>. Both Claude demos captured that with exquisite taste: they are epic, and they are moving. The Gemini Carbon demo is well made, but it does not move me: not its texts, not what its replicant says, not a score that changes abruptly between scenes.', op_n='This is an opinion, not a score. And this website was made by Claude Opus 5.6, so do not take our word for it: run all three and decide.',
+  op_h='NEXUS 10’s opinion', op='The brief asked for an epic soundtrack, the spirit of Vangelis and the soul of <cite>Blade Runner</cite>. Both Claude demos captured that with exquisite taste: they are epic, and they are moving. The Gemini Carbon demo is well made, but it does not move me: not its texts, not what its replicant says, not a score that changes abruptly between scenes.', op_n='This is an opinion, not a score. And this website was made by Claude Opus 5.6, so do not take our word for it: run them and decide.',
+  carab_h='Side B', carab_luz='Contains flashing lights.',
   prox_h='?Device not present error', prox='The next disk is still blank. Other models will get the same brief, and their demos will appear here.',
   hist_h='Why sheep', hist=['The Commodore 64 came out in 1982 with a 1 MHz processor, 16 colours and the SID, a three-voice chip that still sounds like another planet. On paper it could not do much. The demoscene set out to prove otherwise: colour bars outside the screen, impossible scrollers, epic music in a few kilobytes.',
     'This collection brings that world together with a question by Philip K. Dick, <cite>Do Androids Dream of Electric Sheep?</cite>, with the film it inspired and with the synthesisers of Vangelis. Having machines answer it now is rather fitting.',
@@ -81,7 +95,7 @@ en=dict(titulo='C64-demo-bench · Do machines dream of electric sheep?', desc='T
   reg_h='The rules', reg=['Each model starts from scratch, in an empty folder and without seeing the earlier demos.','What counts is the finished product. A few small touch-ups are allowed, and they are listed here.','It is a recreation: it respects the 16 colours and the soul, but it is not code for a real C64.'],
   cif_h='The figures', cif_p='All three at the same effort level (medium). These are curiosities, not a scoreboard.', cif=['Date','First version','Length','Virtual SID','Speech','Code','Touch-ups'],
   aut_h='Who is behind this', aut=['<strong>Pablo Felip</strong>, aka NEXUS 10. Idea and direction. Lived through the golden age of 8 bits, still in love with the demoscene. Favourite film: <cite>Blade Runner</cite>.','The programs, graphics and music were made by the AI models. So was this website, by Claude Opus 5.6.'], alt='Pixel art portrait of Pablo Felip, with blue glasses and a health bar at 95 out of 100',
-  pie='A non-profit tribute. Commodore 64, <cite>Blade Runner</cite>, <cite>Do Androids Dream of Electric Sheep?</cite>, Claude and Gemini belong to their respective owners. The music and texts in the demos are original.', fuente='Source of this website'),
+  pie='A non-profit tribute. Commodore 64, <cite>Blade Runner</cite>, <cite>Do Androids Dream of Electric Sheep?</cite>, Claude and Gemini belong to their respective owners. The music and texts in the demos are original, except for a couple of lines from the film quoted on side B.', fuente='Source of this website'),
 )
 
 def marca(d, r):
@@ -108,6 +122,16 @@ def pagina(l):
       </article>'''
     filas = ''.join(f'<tr><th scope="row">{c}</th>' + ''.join(f'<td data-de="{d["titulo"]}">{d[l]["datos"][i]}</td>' for d in DEMOS) + '</tr>' for i, c in enumerate(t['cif']))
     disco = '\n'.join(f'<a href="#{d["id"]}">{d["bloques"]:<5}{chr(34) + d["basic"] + chr(34):<20}PRG</a>' for d in DEMOS)
+    b = CARA_B; bx = b[l]
+    cara_b = f'''<article class="cara-b" id="{b['id']}">
+        <h3>{t['carab_h']}</h3>
+        <div class="cara-b-texto"><p class="modelo">{marca(b, r)}</p><h4>{b['titulo']}</h4>
+          {''.join(f'<p>{p}</p>' for p in bx['texto'])}
+          <p><strong>{t['carab_luz']}</strong></p>
+          <p class="botones"><a class="boton" href="{b['jugar'].format(r=r)}">{t['run']}</a> <a href="{b['codigo']}">{t['code']}</a></p></div>
+        <dl>{''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in bx['datos'])}</dl>
+        <ul class="fotos">{''.join(f'<li><img src="{r}img/{b["id"]}-{i}.webp" alt="" width="768" height="544" loading="lazy"><p>{a}</p></li>' for i, a in enumerate(bx['fotos'], 1))}</ul>
+      </article>'''
     nav = ''.join(f'<a href="#{i}">{n}</a>' for i, n in t['nav'])
     return f'''<!DOCTYPE html>
 <!-- Generado por construir.py: edita ese archivo, no este -->
@@ -152,6 +176,7 @@ def pagina(l):
       <p class="intro">{t['demos_p']}</p>{fichas}
       <p class="nota">{t['privacidad']} <a href="{LISTA}">{t['lista']}</a></p>
       <div class="opinion"><h3>{t['op_h']}</h3><blockquote><p>{t['op']}</p></blockquote><p class="firma">Pablo Felip, aka NEXUS 10</p><p class="nota">{t['op_n']}</p></div>
+      {cara_b}
       <aside class="proximo"><h3>{t['prox_h']}</h3><p>{t['prox']}</p></aside>
     </section>
     <section class="historia" data-borde="14"><h2>{t['hist_h']}</h2><div class="columna">{''.join(f'<p>{p}</p>' for p in t['hist'])}</div></section>
