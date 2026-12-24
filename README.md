@@ -17,14 +17,6 @@ Una misma idea, propuesta a distintos modelos de IA: crear una demo homenaje al 
 
 Se llama *bench*, pero no reparte notas: aquí manda la nostalgia. El encargo original, las reglas y las cifras están en la web.
 
-## Añadir una demo
-
-1. Copia la demo en `demos/<modelo>/`.
-2. Añade su ficha a `DEMOS` en `construir.py`, y sus imágenes a `img/`.
-3. Ejecuta `python3 construir.py`: genera `index.html` y `en/index.html`.
-
-La fuente de los titulares sale del juego de caracteres de la demo de Opus 5.6 (`fuentes/crear_fuente.py`).
-
 ## Créditos
 
 - **Idea y dirección:** Pablo Felip (aka NEXUS 10)

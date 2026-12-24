@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Genera index.html (español) y en/index.html (inglés).
-Los textos y las fichas de las demos están aquí: para añadir una demo, añade una ficha a DEMOS.
-Uso: python3 construir.py"""
+Los textos y las fichas de las demos están aquí. Para añadir una demo:
+  1. Copia la demo en demos/<modelo>/.
+  2. Pon en img/ su miniatura (<id>.webp) y cuatro capturas (<id>-1.webp a <id>-4.webp).
+  3. Añade su ficha a DEMOS y ejecuta: python3 construir.py
+La fuente de los titulares se genera con fuentes/crear_fuente.py."""
 import pathlib
 from html import escape
 AQUI = pathlib.Path(__file__).parent

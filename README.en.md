@@ -17,14 +17,6 @@ One idea, given to different AI models: make a tribute demo to the Commodore 64,
 
 It is called a *bench*, but nobody gets a score: nostalgia rules here. The original brief, the rules and the figures are on the website.
 
-## Adding a demo
-
-1. Copy the demo to `demos/<model>/`.
-2. Add its entry to `DEMOS` in `construir.py`, and its images to `img/`.
-3. Run `python3 construir.py`: it generates `index.html` and `en/index.html`.
-
-The headline font comes from the character set of the Opus 5.6 demo (`fuentes/crear_fuente.py`).
-
 ## Credits
 
 - **Idea and direction:** Pablo Felip (aka NEXUS 10)
