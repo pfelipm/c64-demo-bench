@@ -60,6 +60,7 @@ es=dict(titulo='C64-demo-bench · ¿Sueñan las máquinas con ovejas eléctricas
   demos_h='Las demos', demos_p='Se ejecutan en el navegador, a 50 fotogramas por segundo y con sonido. Si tu equipo no puede con ellas, tienes el vídeo, generado con el mismo código fotograma a fotograma. <strong>Contienen luces intermitentes.</strong>',
   ver='Ver el vídeo de', run='Ejecutar', code='Código', privacidad='Los vídeos se cargan desde YouTube solo al pulsarlos.', lista='Lista en YouTube',
   op_h='La opinión de NEXUS 10', op='El encargo pedía una banda sonora épica, el espíritu de Vangelis y el alma de <cite>Blade Runner</cite>. Las dos demos de Claude lo han captado con un gusto exquisito: son épicas y emocionan. La de Gemini Carbon está bien hecha, pero no emociona: ni sus textos, ni lo que dice su replicante, ni una música que cambia de golpe entre escenas.', op_n='Es una opinión, no una nota. Y esta web la ha hecho Claude Opus 5.6, así que no te fíes: ejecútalas y decide.',
+  panel_h='Nadie pidió un panel de control', panel='Aun así, las dos demos de Gemini, la de Carbon y la de la cara B, lo traen, con botones para silenciar cada voz del SID. Las de Claude solo piden que te sientes a mirar.',
   carab_h='Cara B', carab_luz='Contiene luces intermitentes.',
   prox_h='?Device not present error', prox='El siguiente disco está por grabar. Otros modelos recibirán el mismo encargo, y su demo aparecerá aquí.',
   hist_h='Por qué ovejas', hist=['El Commodore 64 salió en 1982 con un procesador de 1 MHz, 16 colores y el SID, un chip de tres voces que todavía hoy suena a otro planeta. Sobre el papel no podía hacer gran cosa. La demoscene se dedicó a demostrar lo contrario: barras de color fuera de la pantalla, scrollers imposibles, música épica en unos pocos kilobytes.',
@@ -82,6 +83,7 @@ en=dict(titulo='C64-demo-bench · Do machines dream of electric sheep?', desc='T
   demos_h='The demos', demos_p='They run in your browser, at 50 frames per second and with sound. If your computer cannot keep up, there is a video, rendered from the same code frame by frame. <strong>They contain flashing lights.</strong>',
   ver='Watch the video of', run='Run', code='Code', privacidad='Videos are loaded from YouTube only when you press them.', lista='YouTube playlist',
   op_h='NEXUS 10’s opinion', op='The brief asked for an epic soundtrack, the spirit of Vangelis and the soul of <cite>Blade Runner</cite>. Both Claude demos captured that with exquisite taste: they are epic, and they are moving. The Gemini Carbon demo is well made, but it does not move me: not its texts, not what its replicant says, not a score that changes abruptly between scenes.', op_n='This is an opinion, not a score. And this website was made by Claude Opus 5.6, so do not take our word for it: run them and decide.',
+  panel_h='Nobody asked for a control panel', panel='Even so, both Gemini demos, Carbon’s and the one on side B, come with one, with buttons to mute each SID voice. The Claude demos only ask you to sit back and watch.',
   carab_h='Side B', carab_luz='Contains flashing lights.',
   prox_h='?Device not present error', prox='The next disk is still blank. Other models will get the same brief, and their demos will appear here.',
   hist_h='Why sheep', hist=['The Commodore 64 came out in 1982 with a 1 MHz processor, 16 colours and the SID, a three-voice chip that still sounds like another planet. On paper it could not do much. The demoscene set out to prove otherwise: colour bars outside the screen, impossible scrollers, epic music in a few kilobytes.',
@@ -176,6 +178,7 @@ def pagina(l):
       <p class="intro">{t['demos_p']}</p>{fichas}
       <p class="nota">{t['privacidad']} <a href="{LISTA}">{t['lista']}</a></p>
       <div class="opinion"><h3>{t['op_h']}</h3><blockquote><p>{t['op']}</p></blockquote><p class="firma">Pablo Felip, aka NEXUS 10</p><p class="nota">{t['op_n']}</p></div>
+      <div class="apunte"><h3>{t['panel_h']}</h3><p>{t['panel']}</p></div>
       {cara_b}
       <aside class="proximo"><h3>{t['prox_h']}</h3><p>{t['prox']}</p></aside>
     </section>

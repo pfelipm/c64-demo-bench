@@ -68,6 +68,7 @@ figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; ali
 .nota { font-size: 15px; color: var(--c15); }
 .opinion { margin-top: 72px; } .opinion h3 { color: var(--c7); } .opinion blockquote { margin: 20px 0 0; font-size: 22px; line-height: 36px; max-width: 58ch; }
 .opinion .firma { margin-top: 20px; color: var(--c3); } .opinion .nota { margin-top: 12px; max-width: 66ch; }
+.apunte { margin-top: 56px; } .apunte h3 { color: var(--c3); } .apunte p { max-width: 62ch; }
 .cara-b { margin-top: 88px; padding: 32px; background: var(--c11); display: grid; grid-template-columns: 8fr 5fr; gap: 24px 48px; scroll-margin-top: 16px; }
 .cara-b > h3, .cara-b .fotos { grid-column: 1/-1; } .cara-b > h3 { color: var(--c7); margin: 0; }
 .cara-b h4 { font: 20px/30px var(--px); margin-bottom: 16px; } .cara-b-texto p + p { margin-top: 1em; } .cara-b .botones { margin-top: 28px !important; }
