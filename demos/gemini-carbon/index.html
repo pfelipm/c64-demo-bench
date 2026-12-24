@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELECTRIC SHEEP // 6510 — C64 Demoscene &amp; Vangelis SID Tribute</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="stage-root" class="stage-root">
+    <!-- Commodore 1702 Video Monitor Stage -->
+    <section class="monitor-bezel" aria-label="Commodore 1702 Monitor">
+      <div id="monitor-frame" class="monitor-screen-well crt-active">
+        <canvas id="vic-canvas" width="384" height="272"></canvas>
+        <div class="crt-glass" aria-hidden="true"></div>
+
+        <!-- Cold Power-On Overlay (unlocks Web Audio API) -->
+        <div id="power-overlay" class="screen-overlay">
+          <div class="overlay-kicker">6510 // VIC-II // MOS 6581 TRACKMO</div>
+          <h1 class="overlay-title">ELECTRIC SHEEP // 6510</h1>
+          <p class="overlay-sub">
+            «¿Sueñan los androides con ovejas eléctricas?»<br>
+            Homenaje multiparte a la demoscene del Commodore 64, Philip K. Dick y la atmósfera sonora de Vangelis sintetizada en tiempo real sobre 3 canales SID + voz S.A.M. de 4 bits.
+          </p>
+          <div class="spec-pills">
+            <span class="spec-pill">384×272 PAL OPEN BORDERS</span>
+            <span class="spec-pill">16 COLODORE COLORS</span>
+            <span class="spec-pill">REALTIME 6581/8580 DSP</span>
+            <span class="spec-pill">S.A.M. $D418 SPEECH</span>
+          </div>
+          <button id="btn-power-on" type="button" class="cta-power-btn">
+            POWER ON C64 // RUN DEMO
+          </button>
+          <div class="overlay-hint">
+            Teclas: [ESPACIO] Pausa · [0–5] Saltar Parte · [S] 6581/8580 · [C] CRT/RGB · [F] Pantalla Completa · [H] Ocultar HUD
+          </div>
+        </div>
+
+        <!-- End-of-Demo Replay Overlay -->
+        <div id="replay-overlay" class="screen-overlay" hidden>
+          <div class="overlay-kicker">READY. // END OF TRACKMO</div>
+          <h2 class="overlay-title">SPARKS IN THE DARK</h2>
+          <p class="overlay-sub">
+            Nacidos de silicio y luz, soñando en sesenta y cuatro kilobytes antes de disolverse en la lluvia.<br>
+            <strong>IDEA Y DIRECCIÓN: PABLO FELIP (AKA NEXUS 10)</strong>
+          </p>
+          <button id="btn-replay" type="button" class="cta-power-btn">
+            RUN AGAIN // REPLAY
+          </button>
+          <div class="overlay-hint">
+            También puedes saltar directamente a cualquier parte (BOOT, I–V) desde el panel inferior.
+          </div>
+        </div>
+      </div>
+
+      <div class="monitor-chin">
+        <div class="cbm-badge">
+          <span class="cbm-stripes" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </span>
+          <span>COMMODORE 1702 · PAL 50.125 HZ</span>
+        </div>
+        <div class="power-indicator">
+          <span>POWER</span>
+          <span id="power-led" class="power-led" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demoscene Tracker & SID Hardware HUD -->
+    <aside id="demo-hud" class="demo-hud" aria-label="Demoscene Controls and SID Oscilloscope">
+      <div class="hud-top-row">
+        <div id="part-buttons" class="part-nav" role="group" aria-label="Partes de la demo"></div>
+        <div class="hud-status">
+          <span id="part-title-readout" class="part-title-readout">BOOT · CBM BASIC V2</span>
+          <span id="time-readout" class="time-readout">00:00 / 02:58</span>
+        </div>
+      </div>
+
+      <div id="timeline-track" class="timeline-track" title="Haz clic para saltar en la línea de tiempo">
+        <div id="timeline-fill" class="timeline-fill"></div>
+      </div>
+
+      <div class="hud-bottom-row">
+        <div class="scope-panel">
+          <canvas id="sid-scope" width="240" height="36" title="Osciloscopio en tiempo real: CH1, CH2, CH3 y $D418 Digi"></canvas>
+          <div class="channel-toggles" role="group" aria-label="Canales de audio SID">
+            <button id="btn-ch0" type="button" class="hud-btn ch-btn" data-ch="0" title="Silenciar/Activar Canal 1 (Bajo + Percusión Wavetable)">CH1 BASS</button>
+            <button id="btn-ch1" type="button" class="hud-btn ch-btn" data-ch="1" title="Silenciar/Activar Canal 2 (Arpegios 50 Hz)">CH2 ARP</button>
+            <button id="btn-ch2" type="button" class="hud-btn ch-btn" data-ch="2" title="Silenciar/Activar Canal 3 (Lead Vangelis CS-80)">CH3 LEAD</button>
+            <button id="btn-ch3" type="button" class="hud-btn ch-btn" data-ch="3" title="Silenciar/Activar Voz S.A.M. $D418 4-bit">S.A.M. 4B</button>
+          </div>
+        </div>
+
+        <div class="controls-group">
+          <button id="btn-play-pause" type="button" class="hud-btn" title="Pausar/Reanudar [Espacio]">PAUSE</button>
+          <button id="btn-chip" type="button" class="hud-btn" data-model="6581" title="Alternar modelo de filtro SID 6581 vs 8580 [S]">SID 6581</button>
+          <button id="btn-crt" type="button" class="hud-btn" title="Alternar emulación CRT 1702 vs RGB Pixel Perfect [C]">CRT 1702</button>
+          <button id="btn-loop" type="button" class="hud-btn" title="Repetir en bucle [L]">LOOP OFF</button>
+          <button id="btn-fullscreen" type="button" class="hud-btn" title="Pantalla completa [F]">FULL</button>
+          <button id="btn-hide-hud" type="button" class="hud-btn" title="Ocultar controles [H]">HIDE [H]</button>
+        </div>
+      </div>
+    </aside>
+
+    <button id="btn-show-hud" type="button" class="hud-btn show-hud-pill" hidden title="Mostrar HUD [H]">
+      HUD [H]
+    </button>
+  </main>
+
+  <script src="js/c64-core.js"></script>
+  <script src="js/sid-synth.js"></script>
+  <script src="js/soundtrack.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

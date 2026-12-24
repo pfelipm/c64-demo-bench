@@ -20,7 +20,7 @@ document.querySelectorAll('[data-video]').forEach(a => a.addEventListener('click
 
 /* Un BASIC de mentira */
 const term = $('#terminal'), salida = $('#salida'), entrada = $('#entrada'), inicial = salida.innerHTML;
-const PROGRAMAS = [[/^(ELE|1$|OPUS ?5\.5)/, 'opus-5.5'], [/^(OVE|2$|OPUS ?5\.6)/, 'opus-5.6']];
+const PROGRAMAS = [[/^(ELE|1$|OPUS ?5\.5)/, 'opus-5.5'], [/^(OVE|2$|OPUS ?5\.6)/, 'opus-5.6'], [/^(SHE|3$|GEM)/, 'gemini-carbon']];
 let cargado = null;
 const di = (...ls) => { for (const l of ls) { const p = document.createElement('p'); p.textContent = l || '\u00a0'; salida.append(p); } while (salida.children.length > 26) salida.firstChild.remove(); };
 function ejecuta(txt) {
@@ -31,7 +31,7 @@ function ejecuta(txt) {
   else if (/^LIST$/.test(c)) { const p = document.createElement('div'); p.innerHTML = inicial; salida.append(p.querySelector('pre')); }
   else if (/^LOAD ?"\$"/.test(c)) di('', 'searching for $', 'loading');
   else if (m = c.match(/^LOAD ?"([^"]*)"?/)) { const p = PROGRAMAS.find(p => p[0].test(m[1])) || (m[1] === '*' && PROGRAMAS[0]); di('', 'searching for ' + m[1]); if (p) { cargado = p[1]; di('loading'); } else di('?file not found  error'); }
-  else if (c === 'RUN') { if (!cargado) return di('?LOAD"ELECTRIC" / LOAD"OVEJAS"'); location.href = document.getElementById(cargado).querySelector('.boton').href; }
+  else if (c === 'RUN') { if (!cargado) return di('?LOAD"ELECTRIC" / "OVEJAS" / "SHEEP"'); location.href = document.getElementById(cargado).querySelector('.boton').href; }
   else if (/^10 ?PRINT/.test(c)) { for (let i = 0; i < 9; i++) di(Array.from({ length: 38 }, () => Math.random() < .5 ? '╱' : '╲').join('')); }
   else if (/^SYS ?64738$/.test(c)) { poke = false; cargado = null; raiz.style.removeProperty('--fondo'); borde(14); salida.innerHTML = inicial; }
   else if (m = c.match(/^(?:PRINT|\?) ?"([^"]*)"?$/)) di(m[1]);
