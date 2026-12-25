@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELECTRIC SHEEP // C64 64KB Demoscene Tribute</title>
+  <meta name="description" content="A multi-part Commodore 64 demoscene tribute to Philip K. Dick, Blade Runner, Vangelis, and the MOS 6581 SID chip.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="crt-enabled">
+  <main class="stage" id="stage">
+    <div class="monitor-bezel" id="monitor-bezel">
+      <div class="screen-housing" id="screen-housing">
+        <canvas id="vic-canvas" width="384" height="272" aria-label="Commodore 64 VIC-II PAL display"></canvas>
+        <div class="crt-scanlines" aria-hidden="true"></div>
+        <div class="crt-vignette" aria-hidden="true"></div>
+
+        <!-- Power-on overlay to unlock Web Audio cleanly -->
+        <div class="power-overlay" id="power-overlay" role="dialog" aria-modal="true" aria-labelledby="demo-title">
+          <div class="power-card">
+            <div class="power-badge">MOS 6510 // VIC-II PAL 50HZ // SID 6581</div>
+            <h1 id="demo-title" class="power-title">ELECTRIC SHEEP</h1>
+            <p class="power-subtitle">DO ANDROIDS DREAM OF 64 KILOBYTES?</p>
+            <p class="power-desc">
+              Multi-part Commodore 64 demoscene tribute.<br>
+              Real-time emulated 3-voice SID 6581 + $D418 4-bit digi speech.<br>
+              Inspired by Philip K. Dick, Blade Runner &amp; Vangelis.
+            </p>
+            <button type="button" id="btn-start" class="btn-run">
+              <span class="cursor-block" aria-hidden="true"></span>
+              POWER ON // SYS 2064
+            </button>
+            <div class="power-hints">
+              <span>SPACE: Play/Pause</span>
+              <span>1-6: Parts</span>
+              <span>S: SID Monitor</span>
+              <span>C: CRT</span>
+              <span>H: HUD</span>
+              <span>F: Fullscreen</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bezel-footer" aria-hidden="true">
+        <span class="bezel-brand">COMMODORE 1084S // PAL VIDEO</span>
+        <span class="bezel-led"><i class="led-dot" id="power-led"></i> POWER</span>
+      </div>
+    </div>
+
+    <!-- Live SID 6581 Chip Monitor Overlay -->
+    <aside class="sid-monitor hidden" id="sid-monitor" aria-label="MOS 6581 SID live register monitor">
+      <div class="sid-header">
+        <span class="sid-title">MOS 6581 SID // $D400-$D418</span>
+        <span class="sid-pos" id="sid-pos">PAT 00 : ROW 00</span>
+      </div>
+      <div class="sid-voices">
+        <div class="sid-voice" id="sid-v1">
+          <div class="v-row"><span class="v-label">V1</span><span class="v-note">---</span><span class="v-wave">----</span></div>
+          <div class="v-bar-track"><div class="v-bar-fill v1-fill"></div></div>
+          <div class="v-sub"><span class="v-pw">PW $800</span><span class="v-flt">DRY</span></div>
+        </div>
+        <div class="sid-voice" id="sid-v2">
+          <div class="v-row"><span class="v-label">V2</span><span class="v-note">---</span><span class="v-wave">----</span></div>
+          <div class="v-bar-track"><div class="v-bar-fill v2-fill"></div></div>
+          <div class="v-sub"><span class="v-pw">PW $800</span><span class="v-flt">DRY</span></div>
+        </div>
+        <div class="sid-voice" id="sid-v3">
+          <div class="v-row"><span class="v-label">V3</span><span class="v-note">---</span><span class="v-wave">----</span></div>
+          <div class="v-bar-track"><div class="v-bar-fill v3-fill"></div></div>
+          <div class="v-sub"><span class="v-pw">PW $800</span><span class="v-flt">DRY</span></div>
+        </div>
+      </div>
+      <div class="sid-filter-row">
+        <div class="sid-filter-info">
+          <span>FLT <strong id="sid-flt-mode">LP</strong></span>
+          <span>CUT <strong id="sid-flt-cut">$400</strong></span>
+          <span>RES <strong id="sid-flt-res">$6</strong></span>
+          <span>$D418 <strong id="sid-digi-state">IDLE</strong></span>
+        </div>
+        <canvas id="sid-scope" width="220" height="44" aria-label="SID audio waveform oscilloscope"></canvas>
+      </div>
+    </aside>
+
+    <!-- Bottom HUD Bar -->
+    <nav class="hud" id="hud" aria-label="Demo playback controls">
+      <div class="hud-group hud-transport">
+        <button type="button" id="btn-play" class="hud-btn" title="Play / Pause (Space)">PAUSE</button>
+        <button type="button" id="btn-restart" class="hud-btn" title="Restart Demo (R)">SYS 2064</button>
+        <span class="hud-time" id="hud-time">00:00 / 03:24</span>
+      </div>
+
+      <div class="hud-group hud-parts" id="hud-parts" role="tablist" aria-label="Demo parts">
+        <button type="button" class="part-btn active" data-part="0" role="tab">1:BOOT</button>
+        <button type="button" class="part-btn" data-part="1" role="tab">2:LA 2019</button>
+        <button type="button" class="part-btn" data-part="2" role="tab">3:VOIGHT-KAMPFF</button>
+        <button type="button" class="part-btn" data-part="3" role="tab">4:ORIGAMI 3D</button>
+        <button type="button" class="part-btn" data-part="4" role="tab">5:NEXUS TUNNEL</button>
+        <button type="button" class="part-btn" data-part="5" role="tab">6:TEARS IN RAIN</button>
+      </div>
+
+      <div class="hud-group hud-tools">
+        <button type="button" id="btn-sid" class="hud-btn" title="Toggle SID 6581 Monitor (S)">SID</button>
+        <button type="button" id="btn-crt" class="hud-btn active" title="Toggle CRT Filter (C)">CRT</button>
+        <button type="button" id="btn-mute" class="hud-btn" title="Mute Audio (M)">VOL</button>
+        <input type="range" id="vol-slider" class="vol-slider" min="0" max="100" value="85" aria-label="Volume">
+        <button type="button" id="btn-fs" class="hud-btn" title="Fullscreen (F)">FS</button>
+      </div>
+    </nav>
+  </main>
+
+  <script defer src="js/vic2.js"></script>
+  <script defer src="js/font.js"></script>
+  <script defer src="js/voice.js"></script>
+  <script defer src="js/soundtrack.js"></script>
+  <script defer src="js/sid-engine.js"></script>
+  <script defer src="js/scenes.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

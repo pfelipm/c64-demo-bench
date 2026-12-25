@@ -15,6 +15,7 @@ Una misma idea, propuesta a distintos modelos de IA: crear una demo homenaje al 
 | Electric Sheep | Claude Opus 5.5 | [Demo](https://pfelipm.github.io/electric-sheep/) · [código](https://github.com/pfelipm/electric-sheep) | [YouTube](https://youtu.be/ZQ4pj_Nodhs) |
 | Ovejas eléctricas | Claude Opus 5.6 | [Demo](https://pfelipm.github.io/c64-demo-bench/demos/opus-5.6/) · [código](demos/opus-5.6) | [YouTube](https://youtu.be/tOT4y9gUYoA) |
 | Electric Sheep // 6510 | Gemini Carbon | [Demo](https://pfelipm.github.io/c64-demo-bench/demos/gemini-carbon/) · [código](demos/gemini-carbon) | [YouTube](https://youtu.be/kTFwXCp_BHU) |
+| Electric Sheep // 64KB | Gemini Neon | [Demo](https://pfelipm.github.io/c64-demo-bench/demos/gemini-neon/) · [código](demos/gemini-neon) | [YouTube](https://youtu.be/psGu2_8jzpQ) |
 
 **Cara B:** *Do Androids Dream of Electric Sheep?*, de Gemini 3.8 Flash, escrita en 3 minutos antes de que existiera esta colección. [Demo](https://pfelipm.github.io/c64-demo-bench/demos/gemini-3.8-flash/) · [código](demos/gemini-3.8-flash)
 

@@ -15,6 +15,7 @@ One idea, given to different AI models: make a tribute demo to the Commodore 64,
 | Electric Sheep | Claude Opus 5.5 | [Demo](https://pfelipm.github.io/electric-sheep/) · [code](https://github.com/pfelipm/electric-sheep) | [YouTube](https://youtu.be/ZQ4pj_Nodhs) |
 | Ovejas eléctricas | Claude Opus 5.6 | [Demo](https://pfelipm.github.io/c64-demo-bench/demos/opus-5.6/) · [code](demos/opus-5.6) | [YouTube](https://youtu.be/tOT4y9gUYoA) |
 | Electric Sheep // 6510 | Gemini Carbon | [Demo](https://pfelipm.github.io/c64-demo-bench/demos/gemini-carbon/) · [code](demos/gemini-carbon) | [YouTube](https://youtu.be/kTFwXCp_BHU) |
+| Electric Sheep // 64KB | Gemini Neon | [Demo](https://pfelipm.github.io/c64-demo-bench/demos/gemini-neon/) · [code](demos/gemini-neon) | [YouTube](https://youtu.be/psGu2_8jzpQ) |
 
 **Side B:** *Do Androids Dream of Electric Sheep?*, by Gemini 3.8 Flash, written in 3 minutes before this collection existed. [Demo](https://pfelipm.github.io/c64-demo-bench/demos/gemini-3.8-flash/) · [code](demos/gemini-3.8-flash)
 
