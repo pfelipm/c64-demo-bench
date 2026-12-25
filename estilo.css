@@ -114,3 +114,4 @@ footer { background: #000; padding: 32px var(--hueco); font-size: 15px; color: v
   td::before { content: attr(data-de); display: block; font: 12px/22px var(--px); color: var(--c7); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } body { transition: none; } #entrada::placeholder { animation: none; } }
+footer .repo svg{vertical-align:-.15em;margin-right:.45em}
